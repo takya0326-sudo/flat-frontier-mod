@@ -1,0 +1,30 @@
+# NeoForge MOD メタデータ
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "flatfrontier"
+version = "0.1.0"
+displayName = "Flat Frontier"
+authors = "kakitanitakuya"
+description = '''
+スーパーフラットの拠点世界を開拓して街を発展させる MOD。
+将来的に Web 建物エディタが出力した建物 JSON を読み込んで建物を配置する予定です。
+'''
+
+# Minecraft への依存
+[[dependencies.flatfrontier]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1.2]"
+ordering = "NONE"
+side = "BOTH"
+
+# NeoForge への依存
+[[dependencies.flatfrontier]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1.2.75,)"
+ordering = "NONE"
+side = "BOTH"

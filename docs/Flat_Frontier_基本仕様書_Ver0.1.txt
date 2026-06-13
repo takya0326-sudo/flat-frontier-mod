@@ -1,0 +1,400 @@
+Flat Frontier 基本仕様書 Ver.0.1
+
+1. MOD概要
+
+MOD名:
+Flat Frontier
+
+日本語名:
+フラット開拓記
+
+MOD ID:
+flatfrontier
+
+対応環境:
+- Minecraft Java Edition
+- NeoForge 26.1.2
+- Java 25
+- 開発補助: Claude Code
+- 建物設計補助: Flat Frontier Building Editor
+
+開発フォルダ:
+MOD本体:
+/Users/kakitanitakuya/dev/flat-frontier-mod
+
+Web建物エディタ:
+/Users/kakitanitakuya/dev/flat-frontier-building-editor
+
+
+2. コンセプト
+
+Flat Frontier は、何もないスーパーフラットの拠点世界を、資源収集・建物建築・街の発展によって少しずつ開拓していく Minecraft MOD である。
+
+プレイヤーは専用の拠点世界にスポーンし、遠征ゲートから資源ディメンションへ移動して素材を集める。集めた素材や専用通貨「フロン」を使って、建物・道・施設を配置し、街を発展させていく。
+
+
+3. 基本ゲームループ
+
+拠点世界にスポーン
+↓
+遠征ゲートから資源ディメンションへ行く
+↓
+木材・石材・鉱石などを集める
+↓
+拠点に戻る
+↓
+建物・道・店・住宅を自由配置
+↓
+素材とフロンを納品
+↓
+工事・改装開始
+↓
+時間経過で完成
+↓
+建物Lv・拠点Lvが上がる
+↓
+ボーダー拡張・新遠征地・新施設が解放
+
+
+4. 拠点世界仕様
+
+4.1 拠点世界の基本方針
+
+- スーパーフラットの専用拠点世界を想定する。
+- 拠点世界では、通常のサバイバル建築ではなく、システム管理された建物・道路配置を行う。
+- 将来的には拠点世界ではアドベンチャーモードを基本とし、専用アイテムで建物を配置する。
+- 建物は自由配置できるが、重なり・ボーダー外配置・道路接続などはシステム側で管理する。
+
+4.2 ワールドボーダー
+
+- 拠点世界は四角形のワールドボーダーで管理する。
+- 拠点Lvが上がると、ワールドボーダーが段階的に拡張される。
+- Ver.0.1ではワールドボーダー機能は未実装とする。
+
+
+5. Ver.0.1 実装ゴール
+
+Ver.0.1では、街発展システム全体ではなく、建物JSONを読み込んでMinecraft内に配置する土台作りを最優先とする。
+
+Ver.0.1の最終ゴール:
+Minecraft内で建築ワンドを使い、
+Web建物エディタで作成した general_store_lv1.json を読み込み、
+プレイヤー前方に雑貨屋Lv1を配置できる。
+
+
+6. Ver.0.1で実装する内容
+
+6.1 基本MOD環境
+
+以下は実装済み、またはVer.0.1範囲に含める。
+
+- NeoForge 26.1.2対応MOD環境
+- MOD ID: flatfrontier
+- パッケージ: com.kakitanitakuya.flatfrontier
+- Flat Frontier クリエイティブタブ
+- 日本語・英語言語ファイル
+- 仮テクスチャ
+- ./gradlew build 成功状態
+
+6.2 登録済みブロック
+
+- 開拓木材
+  ID: flatfrontier:frontier_planks
+  用途: テスト用・開拓建材
+
+6.3 登録済みアイテム
+
+- 建築ワンド
+  ID: flatfrontier:building_wand
+  用途: 建物配置用アイテム
+
+6.4 建物JSON読み込み
+
+建物テンプレートJSONは以下に配置する。
+
+src/main/resources/data/flatfrontier/buildings/general_store_lv1.json
+
+MOD側は data/flatfrontier/buildings/*.json を読み込み、建物テンプレートとして扱う。
+
+Ver.0.1では、まず読み込み成功をログに出す。
+
+ログ例:
+[Flat Frontier] Loaded building template: general_store_lv1 blocks=○ markers=○
+
+6.5 建築ワンドによる配置
+
+Ver.0.1では、建築ワンドを右クリックすると、固定で general_store_lv1 をプレイヤー前方に配置する。
+
+最初はGUIなしでよい。
+
+建築ワンドを持つ
+↓
+右クリック
+↓
+general_store_lv1 を読み込む
+↓
+プレイヤー前方に建物を配置
+
+
+7. 建物JSON仕様
+
+7.1 基本構造
+
+{
+  "building_id": "general_store_lv1",
+  "building_type": "general_store",
+  "level": 1,
+  "display_name": "雑貨屋 Lv1",
+  "size": {
+    "x": 5,
+    "y": 5,
+    "z": 5
+  },
+  "reserved_area": {
+    "x": 7,
+    "z": 7
+  },
+  "default_direction": "south",
+  "markers": [],
+  "blocks": [],
+  "required_materials": [],
+  "construction_time_ticks": 1200,
+  "instant_complete_fron": 20
+}
+
+7.2 各項目
+
+- building_id: 建物テンプレートのID
+- building_type: 建物種別
+- level: 建物レベル
+- display_name: 表示名
+- size: 建物サイズ
+- reserved_area: 建物が予約する範囲
+- default_direction: 初期向き
+- markers: 入口・道路接続・NPC位置など
+- blocks: 配置するブロック一覧
+- required_materials: 必要素材
+- construction_time_ticks: 工事時間
+- instant_complete_fron: 即完了に必要なフロン
+
+
+8. ブロック配置JSON仕様
+
+8.1 通常ブロック
+
+{
+  "x": 0,
+  "y": 0,
+  "z": 0,
+  "block": "minecraft:oak_planks"
+}
+
+8.2 properties付きブロック
+
+階段・ハーフブロック・ドア・チェストなど、向きや状態を持つブロックは properties を保存する。
+
+{
+  "x": 1,
+  "y": 1,
+  "z": 0,
+  "block": "minecraft:oak_stairs",
+  "properties": {
+    "facing": "south",
+    "half": "bottom",
+    "shape": "straight"
+  }
+}
+
+8.3 Ver.0.1で優先対応するproperties
+
+- 原木: axis
+- 階段: facing, half, shape
+- ハーフブロック: type
+- ドア: facing, half, hinge, open
+- チェスト: facing, type
+- 樽: facing, open
+- ランタン: hanging, waterlogged
+- ガラス板: 必要に応じて簡易対応
+
+
+9. マーカー仕様
+
+建物JSONには、ブロックではない機能位置としてマーカーを保存する。
+
+Ver.0.1で扱うマーカー:
+- entrance: 建物入口
+- road_connection: 道路接続位置
+- npc_spawn: NPC出現位置
+- shop_counter: 店カウンター位置
+
+マーカー例:
+{
+  "type": "entrance",
+  "x": 2,
+  "y": 1,
+  "z": 4,
+  "direction": "south"
+}
+
+Ver.0.1では、マーカーはログ確認・データ保持のみでもよい。
+Ver.0.2以降で、NPC配置や道路接続判定に利用する。
+
+
+10. 雑貨屋Lv1仕様
+
+基本情報:
+- 建物ID: general_store_lv1
+- 建物タイプ: general_store
+- 表示名: 雑貨屋 Lv1
+- レベル: 1
+- サイズ: 5×5×5
+- 予約範囲: 7×7
+- 初期向き: 南
+
+建物イメージ:
+- 木造の小さな開拓ショップ
+- 正面は南向き
+- 南側中央に入口
+- 店内奥にカウンター
+- 中央付近にNPC位置
+- 左右に小さな窓
+- 屋根は階段ブロックを使った簡易屋根
+
+主な使用ブロック:
+- 床: オークの板材
+- 壁: トウヒの板材
+- 柱: オークの原木
+- 屋根: トウヒの階段
+- 窓: ガラス板
+- 入口: オークのドア
+- カウンター: 樽・オークのハーフブロック
+- 商品箱: チェスト
+- 明かり: ランタン
+
+
+11. Web建物エディタ仕様
+
+目的:
+Web建物エディタは、Flat Frontier MODで使用する建物テンプレートJSONを作成する補助ツールである。
+
+基本方針:
+- Web上でMinecraft風に3D建築できる。
+- ブロックは日本語名で選ぶ。
+- JSONにはMinecraftのブロックIDを保存する。
+- テクスチャは必須ではない。
+- 最終確認はMOD側、Minecraft内で行う。
+
+主な機能:
+- 3Dビューで建物作成
+- ブロック配置・削除
+- 配置済みブロックの移動
+- 階段・ハーフブロック・向きのあるブロック対応
+- マーカー配置
+- JSON保存
+- JSON読み込み
+- バニラブロック一覧の管理
+- Flat Frontier独自ブロックの管理
+
+日本語表示:
+Webエディタ上では、基本的に日本語名で表示する。
+
+例:
+- オークの板材 → minecraft:oak_planks
+- トウヒの階段 → minecraft:spruce_stairs
+- 開拓木材 → flatfrontier:frontier_planks
+
+
+12. Ver.0.1では実装しない内容
+
+以下はVer.0.1では実装しない。
+Ver.0.2以降で段階的に実装する。
+
+- 拠点ワールド生成
+- スーパーフラット専用ワールド
+- ワールドボーダー拡張
+- 遠征ゲート
+- 遠征ディメンション
+- フロン通貨
+- 素材納品
+- 工事時間システム
+- 建物Lvアップ
+- NPCショップ
+- 道路接続判定
+- 建物の重なり判定
+- 建物配置GUI
+- 拠点Lvシステム
+
+
+13. 今後の実装予定
+
+Phase 0: 開発環境構築
+- NeoForge 26.1.2開発環境
+- MOD起動確認
+- テストブロック・テストアイテム登録
+
+Phase 1: 建物JSON読み込み
+- 建物JSONスキーマ確定
+- data/flatfrontier/buildings/*.json 読み込み
+- ログ出力確認
+
+Phase 2: 建築ワンド配置
+- 建築ワンド右クリック処理
+- general_store_lv1 配置
+- properties付きブロック配置対応
+
+Phase 3: 配置制御
+- 方向回転
+- 範囲チェック
+- 重なりチェック
+- ボーダー内判定
+
+Phase 4: 拠点システム
+- 拠点世界
+- スーパーフラット化
+- ワールドボーダー
+
+Phase 5: 発展システム
+- フロン通貨
+- 素材納品
+- 工事時間
+- 建物Lvアップ
+
+Phase 6: 遠征システム
+- 遠征ゲート
+- 資源ディメンション
+- 遠征地解放
+
+
+14. Claude Codeへの開発ルール
+
+作業フォルダ:
+MOD本体の編集は以下のみで行う。
+/Users/kakitanitakuya/dev/flat-frontier-mod
+
+Web建物エディタの編集は以下のみで行う。
+/Users/kakitanitakuya/dev/flat-frontier-building-editor
+
+禁止事項:
+- MOD本体作業中にWebエディタフォルダを勝手に編集しない。
+- Webエディタ作業中にMOD本体フォルダを勝手に編集しない。
+- Minecraft公式jarをGitHubにコミットしない。
+- Minecraft公式テクスチャをリポジトリに同梱しない。
+- 仕様書にない大規模機能を勝手に追加しない。
+
+実装時の確認:
+各Phaseの実装後に、以下を報告する。
+
+- 作成・変更した主要ファイル
+- 追加したクラス
+- 追加したブロック・アイテム
+- JSONの読み込み結果
+- ./gradlew build の結果
+- runClient の可否
+- 次に実装すべき内容
+
+
+15. Ver.0.1確定方針
+
+Flat Frontier Ver.0.1では、Web建物エディタで作成した建物JSONをMOD側で読み込み、建築ワンドで雑貨屋Lv1をMinecraft内に配置できることを最優先とする。
+
+街発展・通貨・遠征・拠点システムは、Ver.0.2以降で段階的に実装する。

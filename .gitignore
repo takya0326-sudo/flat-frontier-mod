@@ -1,0 +1,39 @@
+# ===== Gradle / ビルド成果物 =====
+.gradle/
+build/
+out/
+
+# データ生成キャッシュ
+src/generated/resources/.cache/
+
+# ===== jar（成果物は無視。ただし Gradle Wrapper の jar は管理対象に残す） =====
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# ===== ログ =====
+*.log
+
+# ===== IDE =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# ===== NeoForge / 実行ディレクトリ =====
+run/
+runs/
+logs/
+
+# ===== Minecraft アセット（公式アセットは絶対にコミットしない） =====
+local-minecraft-assets/
+minecraft-assets/
+public/minecraft-assets/
+public/textures/minecraft/
+
+# ===== OS =====
+.DS_Store

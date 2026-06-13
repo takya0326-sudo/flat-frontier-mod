@@ -1,0 +1,70 @@
+{
+  "building_id": "general_store_lv1",
+  "building_type": "general_store",
+  "level": 1,
+  "display_name": "雑貨屋 Lv1",
+  "size": {
+    "x": 5,
+    "y": 5,
+    "z": 5
+  },
+  "reserved_area": {
+    "x": 7,
+    "z": 7
+  },
+  "default_direction": "south",
+  "markers": [
+    {
+      "type": "entrance",
+      "x": 2,
+      "y": 0,
+      "z": 4,
+      "direction": "south"
+    },
+    {
+      "type": "road_connection",
+      "x": 2,
+      "y": 0,
+      "z": 5
+    },
+    {
+      "type": "npc_spawn",
+      "x": 2,
+      "y": 1,
+      "z": 2
+    },
+    {
+      "type": "shop_counter",
+      "x": 2,
+      "y": 1,
+      "z": 1
+    }
+  ],
+  "blocks": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "block": "minecraft:oak_planks"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "block": "minecraft:oak_stairs",
+      "properties": {
+        "facing": "south",
+        "half": "bottom",
+        "shape": "straight"
+      }
+    }
+  ],
+  "required_materials": [
+    {
+      "item": "minecraft:oak_planks",
+      "count": 20
+    }
+  ],
+  "construction_time_ticks": 1200,
+  "instant_complete_fron": 20
+}
